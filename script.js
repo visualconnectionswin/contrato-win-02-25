@@ -39,6 +39,13 @@ function getFiberPromo(plan, documentType) {
 }
 
 // Combo HB (internet + TV): devuelve el desglose o null si la combinación no existe en la lista.
+// Servicio que define el combo HB: la TV elegida o, si no hay TV, Fonowin S/10 (plan 350 de Provincia)
+function hbServicioElegido(sva) {
+  if (sva.tv && sva.tv.length > 0) return sva.tv[0];
+  if (sva.fono && sva.fono.includes("fono_10")) return "fono_10";
+  return null;
+}
+
 function getHbPlan(location, speed, tvKey, documentType) {
   if (documentType === "ruc" || !tvKey) return null;
   const lista = (config.hb && config.hb[location]) || [];
@@ -49,6 +56,7 @@ function getHbPlan(location, speed, tvKey, documentType) {
     pb: redondear(e.total - tv),
     pb_promo: e.promo != null ? redondear(e.promo - tv) : null,
     tv: tv,
+    servicio: tvKey === "fono_10" ? "Fonowin" : "TV",
     meses: e.meses || 2,
     boost: e.boost || null,
     total: e.total,
@@ -162,7 +170,7 @@ function renderFiberPlans() {
   } else {
     speeds = state.documentType === "ruc"
       ? [550, 750, 1000]
-      : [450, 550, 750, 1000, 1000.1, 600, 1000.2];
+      : [350, 450, 550, 750, 1000, 1000.1, 600, 1000.2];
   }
   
   speeds = speeds.filter(speed => itemVigente(config.pricing[state.location][speed]));
@@ -346,8 +354,7 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
   const planName = getDisplaySpeed(fiberSpeed);
   const isGamer = plan.tipo === "gamer_descuento50" || fiberSpeed === 600 || fiberSpeed === 1000.2;
   
-  const tvKeyElegido = (selectedSvaOptions.tv && selectedSvaOptions.tv.length > 0) ? selectedSvaOptions.tv[0] : null;
-  const hb = getHbPlan(state.location, fiberSpeed, tvKeyElegido, documentType);
+  const hb = getHbPlan(state.location, fiberSpeed, hbServicioElegido(selectedSvaOptions), documentType);
   const promoFibra = hb
     ? (hb.pb_promo != null ? { precio: hb.pb_promo, meses: hb.meses } : null)
     : getFiberPromo(plan, documentType);
@@ -565,14 +572,14 @@ function updateContract() {
     summaryText += " + " + svaParts.join(" + ");
   }
   
-  const hbResumen = getHbPlan(state.location, state.fiberSpeed, state.sva.tv[0], state.documentType);
+  const hbResumen = getHbPlan(state.location, state.fiberSpeed, hbServicioElegido(state.sva), state.documentType);
   if (hbResumen && hbResumen.boost) {
     summaryText += `<br><span style="font-size:0.85em;">Sube a ${hbResumen.boost.mbps} Mbps x ${hbResumen.boost.meses} meses</span>`;
   }
   if (hbResumen) {
     summaryText += hbResumen.totalPromo != null
-      ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x ${hbResumen.meses} meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`
-      : `<br><span style="font-size:0.85em;">Combo HB sin promo: S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`;
+      ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x ${hbResumen.meses} meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + ${hbResumen.servicio} S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + ${hbResumen.servicio} S/ ${hbResumen.tv.toFixed(2)})</span>`
+      : `<br><span style="font-size:0.85em;">Combo HB sin promo: S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + ${hbResumen.servicio} S/ ${hbResumen.tv.toFixed(2)})</span>`;
   } else if (state.documentType !== "ruc" && state.sva.tv.length > 0) {
     summaryText += `<br><span style="font-size:0.85em; color:#b45309;">⚠ Esta combinación no está en la lista de planes HB: la TV va a precio de lista.</span>`;
   }
@@ -604,7 +611,7 @@ function updateContract() {
     </p>`;
   }
   
-  const hbContrato = getHbPlan(state.location, state.fiberSpeed, state.sva.tv[0], state.documentType);
+  const hbContrato = getHbPlan(state.location, state.fiberSpeed, hbServicioElegido(state.sva), state.documentType);
   const pbContrato = hbContrato ? hbContrato.pb : plan.pb;
   const promoContrato = hbContrato
     ? (hbContrato.pb_promo != null ? { precio: hbContrato.pb_promo, meses: hbContrato.meses } : null)

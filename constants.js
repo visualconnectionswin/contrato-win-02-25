@@ -111,10 +111,11 @@ const HB_TV_PRECIO = {
   wintv_premium: 0.9,
   wintv_l1_max_premium: 10.9,
   dgo_hogar: 20.9,
-  dgo_full: 40.9
+  dgo_full: 40.9,
+  fono_10: 10         // Plan + Fonowin (Provincia 350 Mbps)
 };
 
-// Combos HB (internet + TV). Se cargan con los TOTALES de la lista oficial:
+// Combos HB (internet + TV, o internet + Fonowin en el plan 350 de Provincia). Se cargan con los TOTALES de la lista oficial:
 //   total = precio normal del combo, promo = precio 50% de los 2 primeros meses (null = sin promo)
 //   Internet normal = total - TV | Internet promo = promo - TV   (ej: 850 + L1MAX Premium: 129.90 - 10.90 = 119 / 64.95 - 10.90 = 54.05)
 //   tv = precio fijo de TV si es distinto al de HB_TV_PRECIO | vigencia = fecha límite (opcional)
@@ -146,11 +147,12 @@ const config = {
       2500:  { vb: 2500, vm: 1750, pb: 199, tipo: "promo_fija", pb_promo: 89.9, meses: 2, vigencia: BF_VIGENCIA }
     },
     provincia: {
-      450:   { vb: 450,  vm: 315,  pb: 79,  tipo: "normal" },
-      550:   { vb: 550,  vm: 385,  pb: 89,  tipo: "normal" },
+      350:   { vb: 350,  vm: 245,  pb: 69,  tipo: "descuento50", pb_promo: 34.50, meses: 3 },
+      450:   { vb: 450,  vm: 315,  pb: 79,  tipo: "descuento50", pb_promo: 39.50, meses: 3 },
+      550:   { vb: 550,  vm: 385,  pb: 89,  tipo: "descuento50", pb_promo: 44.50, meses: 3 },
       600:   { vb: 600,  vm: 420,  pb: 129, tipo: "promo_fija", pb_promo: 89,   meses: 2, vigencia: BF_VIGENCIA },
-      750:   { vb: 750,  vm: 525,  pb: 99,  tipo: "descuento50", pb_promo: 49.50, meses: 1 },
-      1000:  { vb: 1000, vm: 700,  pb: 129, tipo: "descuento50", pb_promo: 64.50, meses: 1 },
+      750:   { vb: 750,  vm: 525,  pb: 99,  tipo: "descuento50", pb_promo: 49.50, meses: 3 },
+      1000:  { vb: 1000, vm: 700,  pb: 129, tipo: "descuento50", pb_promo: 64.50, meses: 3 },
       1000.1:{ vb: 1000, vm: 700,  pb: 129, tipo: "promo_condominio" },
       1000.2:{ vb: 1000, vm: 700,  pb: 159, tipo: "promo_fija", pb_promo: 99,   meses: 2, vigencia: BF_VIGENCIA }
     }
@@ -176,6 +178,7 @@ const config = {
       ...hbGamer
     ],
     provincia: [
+      { speed: 350,  tv: "fono_10",       total: 79,    promo: 39.5 },
       { speed: 550,  tv: "wintv_premium", total: 89.9,  promo: 44.95, boost: BOOST_PROV },
       { speed: 750,  tv: "wintv_premium", total: 99.9,  promo: 49.95, boost: BOOST_PROV },
       { speed: 750,  tv: "wintv_l1_max_premium", total: 119.9, promo: 59.95, boost: BOOST_PROV },
