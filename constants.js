@@ -47,9 +47,9 @@ const svaConstants = {
       label: "WINTV L1 MAX PREMIUM",
       description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN una suscripción al servicio "WINTV L1 MAX PREMIUM", servicio disponible por ser cliente de WIN, para lo cual  solicitamos brinde los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong> <br> <strong style="font-weight: bold; color: black;">Con dirección en: </strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción al servicio "WINTV L1 MAX PREMIUM", el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN.</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 69.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
-    dgo_basico: {
-      label: "DGO BÁSICO",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción para el aplicativo DGO en su paquete BÁSICO</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 59.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones ingresa a win.pe<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
+    dgo_hogar: {
+      label: "DGO HOGAR",
+      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción para el aplicativo DGO en su paquete HOGAR</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 59.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones ingresa a win.pe<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
     dgo_full: {
       label: "DGO FULL",
@@ -92,7 +92,7 @@ const BF_VIGENCIA = "2026-12-31T23:59:59-05:00";
 const HB_TV_PRECIO = {
   wintv_premium: 0.9,
   wintv_l1_max_premium: 10.9,
-  dgo_basico: 20.9,   // DGO Hogar
+  dgo_hogar: 20.9,
   dgo_full: 40.9
 };
 
@@ -106,8 +106,8 @@ const BOOST_PROV = { mbps: 1000, minimo: 700, meses: 6 };
 
 const hbGamer = [
   { speed: 1000.2, tv: "dgo_full",             total: 189.9, promo: 94.95 },
-  { speed: 1000.2, tv: "dgo_basico",           total: 169.9, promo: 84.95 },
-  { speed: 600,    tv: "dgo_basico",           total: 149.9, promo: 74.95 },
+  { speed: 1000.2, tv: "dgo_hogar",           total: 169.9, promo: 84.95 },
+  { speed: 600,    tv: "dgo_hogar",           total: 149.9, promo: 74.95 },
   { speed: 1000.2, tv: "wintv_l1_max_premium", total: 159.9, promo: 79.95 },
   { speed: 600,    tv: "wintv_l1_max_premium", total: 139.9, promo: 69.95 }
 ];
@@ -149,11 +149,11 @@ const config = {
       { speed: 850,  tv: "wintv_l1_max_premium", total: 129.9, promo: 64.95 },
       { speed: 1000, tv: "wintv_l1_max_premium", total: 149.9, promo: 74.95 },
       // HB DGO
-      { speed: 850,  tv: "dgo_basico", total: 139.9, promo: 69.95 },
-      { speed: 1000, tv: "dgo_basico", total: 159.9, promo: 79.95 },
+      { speed: 850,  tv: "dgo_hogar", total: 139.9, promo: 69.95 },
+      { speed: 1000, tv: "dgo_hogar", total: 159.9, promo: 79.95 },
       { speed: 1000, tv: "dgo_full",   total: 179.9, promo: 89.95 },
       // HB XGSPON Black Friday (DGO a S/ 0.90)
-      { speed: 2000, tv: "dgo_basico", total: 189.9, promo: 89.9, tvPrecio: 0.9, vigencia: BF_VIGENCIA },
+      { speed: 2000, tv: "dgo_hogar", total: 189.9, promo: 89.9, tvPrecio: 0.9, vigencia: BF_VIGENCIA },
       { speed: 2500, tv: "dgo_full",   total: 199.9, promo: 89.9, tvPrecio: 0.9, vigencia: BF_VIGENCIA },
       ...hbGamer
     ],
@@ -162,7 +162,7 @@ const config = {
       { speed: 750,  tv: "wintv_premium", total: 99.9,  promo: 49.95, boost: BOOST_PROV },
       { speed: 750,  tv: "wintv_l1_max_premium", total: 119.9, promo: 59.95, boost: BOOST_PROV },
       { speed: 1000, tv: "wintv_l1_max_premium", total: 129.9, promo: 64.95 },
-      { speed: 1000, tv: "dgo_basico", total: 129.9, promo: 64.95 },
+      { speed: 1000, tv: "dgo_hogar", total: 129.9, promo: 64.95 },
       { speed: 1000, tv: "dgo_full",   total: 159.9, promo: 79.95 },
       ...hbGamer
     ]
@@ -2064,6 +2064,6 @@ const svaMutualExclusionRules = {
     ["winbox_1", "winbox_2"]
   ],
   tv: [
-    ["wintv_premium", "wintv_l1_max_premium", "dgo_basico", "dgo_full"]
+    ["wintv_premium", "wintv_l1_max_premium", "dgo_hogar", "dgo_full"]
   ]
 };
