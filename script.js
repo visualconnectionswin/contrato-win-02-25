@@ -18,6 +18,49 @@ let currentUbigeoValue = "";
 let ubigeoDisplayText = "";
 
 /***************************************
+ * PRECIOS: PROMOS Y COMBOS HB
+ ***************************************/
+function redondear(n) {
+  return Number(n.toFixed(2));
+}
+
+// Plan / combo vigente (las promos Black Friday vencen solas)
+function itemVigente(item) {
+  return !item || !item.vigencia || new Date() <= new Date(item.vigencia);
+}
+
+// Promo de la fibra sola (sin TV). RUC 20 nunca tiene promo.
+function getFiberPromo(plan, documentType) {
+  if (!plan || documentType === "ruc") return null;
+  if (plan.tipo === "promo_condominio") return { precio: 1, meses: 2 };
+  if (plan.pb_promo != null) return { precio: plan.pb_promo, meses: plan.meses || 1 };
+  return null;
+}
+
+// Combo HB (internet + TV): devuelve el desglose o null si la combinación no existe en la lista.
+function getHbPlan(location, speed, tvKey, documentType) {
+  if (documentType === "ruc" || !tvKey) return null;
+  const lista = (config.hb && config.hb[location]) || [];
+  const e = lista.find(x => x.speed === speed && x.tv === tvKey && itemVigente(x));
+  if (!e) return null;
+  const tv = e.tvPrecio != null ? e.tvPrecio : HB_TV_PRECIO[tvKey];
+  return {
+    pb: redondear(e.total - tv),
+    pb_promo: e.promo != null ? redondear(e.promo - tv) : null,
+    tv: tv,
+    meses: 2,
+    total: e.total,
+    totalPromo: e.promo
+  };
+}
+
+function textoMesesContrato(meses) {
+  const n = String(meses).padStart(2, "0");
+  return (meses === 1 ? "el primer" : "los dos primeros") +
+    ` <strong class="bold-keyword"><span style="font-size:1.2em;">${n} ${meses === 1 ? "mes" : "meses"}</span></strong>`;
+}
+
+/***************************************
  * FUNCIONES AUXILIARES
  ***************************************/
 function updateUbigeoDisplay() {
@@ -105,13 +148,15 @@ function renderFiberPlans() {
   
   if (state.location === "lima") {
     speeds = state.documentType === "ruc" 
-      ? [500, 750, 850, 1000]
+      ? [750, 850, 1000]
       : [500, 600, 750, 850, 850.1, 1000, 1000.1, 1000.2, 1500, 2000, 2500];
   } else {
     speeds = state.documentType === "ruc"
       ? [550, 750, 1000]
-      : [550, 750, 1000, 1000.1];
+      : [450, 550, 750, 1000, 1000.1, 600, 1000.2];
   }
+  
+  speeds = speeds.filter(speed => itemVigente(config.pricing[state.location][speed]));
   
   fiberGrid.innerHTML = speeds.map(speed => {
     const plan = config.pricing[state.location][speed];
@@ -119,10 +164,9 @@ function renderFiberPlans() {
     let promoHTML = "";
     
     if (state.documentType !== "ruc") {
-      if (plan.tipo === "descuento50" || plan.tipo === "gamer_descuento50") {
-        promoHTML = `<div class="fiber-promo">S/ ${plan.pb_promo} 1er mes</div>`;
-      } else if (plan.tipo === "promo_condominio") {
-        promoHTML = `<div class="fiber-promo">S/ 1 x 2 meses</div>`;
+      const promoCard = getFiberPromo(plan, state.documentType);
+      if (promoCard) {
+        promoHTML = `<div class="fiber-promo">S/ ${promoCard.precio} ${promoCard.meses === 1 ? "1er mes" : "x " + promoCard.meses + " meses"}</div>`;
       }
     }
     
@@ -251,24 +295,21 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
   const planName = getDisplaySpeed(fiberSpeed);
   const isGamer = plan.tipo === "gamer_descuento50" || fiberSpeed === 600 || fiberSpeed === 1000.2;
   
-  let precioFibraBase = plan.pb || 0;
+  const tvKeyElegido = (selectedSvaOptions.tv && selectedSvaOptions.tv.length > 0) ? selectedSvaOptions.tv[0] : null;
+  const hb = getHbPlan(state.location, fiberSpeed, tvKeyElegido, documentType);
+  const promoFibra = hb
+    ? (hb.pb_promo != null ? { precio: hb.pb_promo, meses: hb.meses } : null)
+    : getFiberPromo(plan, documentType);
+  
+  let precioFibraBase = hb ? hb.pb : (plan.pb || 0);
   let precioFibraDescuento = 0;
   let tieneDctoFibra = false;
-  let mesesDescuentoFibra = 1;
   let textoDuracionDescuento = "el primer mes";
   
-  if (documentType !== "ruc") {
-    if (plan.tipo === "descuento50" || plan.tipo === "gamer_descuento50") {
-      tieneDctoFibra = true;
-      precioFibraDescuento = plan.pb_promo || 0;
-      mesesDescuentoFibra = 1;
-      textoDuracionDescuento = "el primer mes";
-    } else if (plan.tipo === "promo_condominio") {
-      tieneDctoFibra = true;
-      precioFibraDescuento = 1;
-      mesesDescuentoFibra = 2;
-      textoDuracionDescuento = "los primeros 2 meses";
-    }
+  if (promoFibra) {
+    tieneDctoFibra = true;
+    precioFibraDescuento = promoFibra.precio;
+    textoDuracionDescuento = promoFibra.meses === 1 ? "el primer mes" : `los primeros ${promoFibra.meses} meses`;
   }
   
   let servicios = [];
@@ -285,14 +326,9 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
     const tvDesc = svaConstants.tv[tvKey].description;
     const matchPrecio = tvDesc.match(/El precio mensual de la suscripción es de <strong class="bold-keyword">S\/ ([0-9.]+)<\/strong>/);
     if (matchPrecio) {
-      precioTvBase = parseFloat(matchPrecio[1]);
-      
-      if (documentType !== "ruc" && (plan.tipo === "descuento50" || plan.tipo === "gamer_descuento50")) {
-        tieneDctoTv = true;
-        precioTvDescuento = precioTvBase * 0.5;
-      } else {
-        precioTvDescuento = precioTvBase;
-      }
+      // En un combo HB la TV tiene precio fijo; fuera de HB va a precio de lista (sin descuento)
+      precioTvBase = hb ? hb.tv : parseFloat(matchPrecio[1]);
+      precioTvDescuento = precioTvBase;
     }
   }
   
@@ -461,6 +497,15 @@ function updateContract() {
     summaryText += " + " + svaParts.join(" + ");
   }
   
+  const hbResumen = getHbPlan(state.location, state.fiberSpeed, state.sva.tv[0], state.documentType);
+  if (hbResumen) {
+    summaryText += hbResumen.totalPromo != null
+      ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x 2 meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`
+      : `<br><span style="font-size:0.85em;">Combo HB sin promo: S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`;
+  } else if (state.documentType !== "ruc" && state.sva.tv.length > 0) {
+    summaryText += `<br><span style="font-size:0.85em; color:#b45309;">⚠ Esta combinación no está en la lista de planes HB: la TV va a precio de lista.</span>`;
+  }
+  
   document.getElementById("planSummary").innerHTML = summaryText;
   
   let datosText = "";
@@ -488,17 +533,15 @@ function updateContract() {
     </p>`;
   }
   
-  let pricingText = "";
-  if (state.documentType === "ruc") {
-    pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${plan.pb}</span></strong> incluye I.G.V.`;
-  } else {
-    if (plan.tipo === "descuento50" || plan.tipo === "gamer_descuento50") {
-      pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${plan.pb}</span></strong> incluye I.G.V.<br><br>Por promoción, el primer <strong class="bold-keyword"><span style="font-size:1.2em;">01 mes</span></strong>, pagarás a un precio promocional de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${plan.pb_promo}</span></strong> (incluye I.G.V.); vencidos estos plazos, se aplicarán las condiciones regulares de tu plan contratado.`;
-    } else if (plan.tipo === "promo_condominio") {
-      pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${plan.pb}</span></strong> incluye I.G.V.<br><br>Por promoción, los dos primeros <strong class="bold-keyword"><span style="font-size:1.2em;">02 meses</span></strong>, pagarás a un precio promocional de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ 1</span></strong> (incluye I.G.V.); vencidos estos plazos, se aplicarán las condiciones regulares de tu plan contratado.`;
-    } else {
-      pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${plan.pb}</span></strong> incluye I.G.V.`;
-    }
+  const hbContrato = getHbPlan(state.location, state.fiberSpeed, state.sva.tv[0], state.documentType);
+  const pbContrato = hbContrato ? hbContrato.pb : plan.pb;
+  const promoContrato = hbContrato
+    ? (hbContrato.pb_promo != null ? { precio: hbContrato.pb_promo, meses: hbContrato.meses } : null)
+    : getFiberPromo(plan, state.documentType);
+  
+  let pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${pbContrato}</span></strong> incluye I.G.V.`;
+  if (promoContrato) {
+    pricingText += `<br><br>Por promoción, ${textoMesesContrato(promoContrato.meses)}, pagarás a un precio promocional de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${promoContrato.precio}</span></strong> (incluye I.G.V.); vencidos estos plazos, se aplicarán las condiciones regulares de tu plan contratado.`;
   }
   
   let installationText = "";
@@ -538,13 +581,11 @@ function updateContract() {
     tvSVA.forEach((sva) => {
       const { label, description } = getSVALabelAndDescription(sva, state.documentType);
       let finalDescription = description;
-      if (state.documentType !== "ruc" && (plan.tipo === "descuento50" || plan.tipo === "gamer_descuento50")) {
+      if (hbContrato && sva === state.sva.tv[0]) {
+        // Combo HB: la TV va a su precio fijo dentro del plan
         finalDescription = description.replace(
-          /El precio mensual de la suscripción es de <strong class="bold-keyword">S\/ ([0-9.]+)<\/strong> incluido IGV\./g,
-          (match, price) => {
-            const discountedPrice = (parseFloat(price) * 0.5).toFixed(2);
-            return `El precio mensual de la suscripción es de <strong class="bold-keyword">S/ ${price}</strong> incluido IGV.<br><br>Por promoción, el primer <strong class="bold-keyword">01 mes</strong>, pagarás a un precio promocional de <strong class="bold-keyword">S/ ${discountedPrice}</strong> (incluye I.G.V.); vencido este plazo, se aplicarán las condiciones regulares de tu plan contratado.`;
-          }
+          /El precio mensual de la suscripción es de <strong class="bold-keyword">S\/ ([0-9.]+)<\/strong>/g,
+          `El precio mensual de la suscripción es de <strong class="bold-keyword">S/ ${hbContrato.tv.toFixed(2)}</strong>`
         );
       }
       svaOrderedSections += `<h3 class="text-lg font-bold mt-2">${label}</h3><p class="mt-1">${finalDescription}</p>`;
@@ -712,6 +753,7 @@ document.addEventListener("DOMContentLoaded", function() {
     btn.addEventListener('click', function() {
       const fiber = parseFloat(this.getAttribute('data-fiber'));
       const svaData = JSON.parse(this.getAttribute('data-sva'));
+      if (!config.pricing[state.location][fiber]) return; // ese plan no existe en esta ubicación
       
       state.fiberSpeed = fiber;
       state.sva = { fono: [], tv: [], mesh: [], winbox: [] };

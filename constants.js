@@ -39,25 +39,17 @@ const svaConstants = {
     }
   },
   tv: {
-    wintv_plus_promo: {
-      label: "WINTV PLUS",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción para el aplicativo WIN TV PLUS</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 0.90</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones ingresa a win.pe<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
-    },
     wintv_premium: {
       label: "WINTV PREMIUM",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br><strong style="font-weight: bold; color: black;">Con dirección en:</strong><br> <br> De esta manera, por medio del presente, el cliente acepta adquirir de manera adicional a su servicio de internet fijo: <br> <br>Una suscripción al servicio <strong class="bold-keyword">WINTV PREMIUM</strong> , el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN. <br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 9.90</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
-    },
-    wintv_l1_max: {
-      label: "WINTV L1 MAX",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN una suscripción al servicio "WINTV L1 MAX", servicio disponible por ser cliente de WIN, para lo cual solicitamos brinde los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong> <br> <strong style="font-weight: bold; color: black;">Con dirección en: </strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción al servicio "WINTV L1 MAX", el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN.</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 25.90</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
+      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br><strong style="font-weight: bold; color: black;">Con dirección en:</strong><br> <br> De esta manera, por medio del presente, el cliente acepta adquirir de manera adicional a su servicio de internet fijo: <br> <br>Una suscripción al servicio <strong class="bold-keyword">WINTV PREMIUM</strong> , el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN. <br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 49.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
     wintv_l1_max_premium: {
       label: "WINTV L1 MAX PREMIUM",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN una suscripción al servicio "WINTV L1 MAX PREMIUM", servicio disponible por ser cliente de WIN, para lo cual  solicitamos brinde los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong> <br> <strong style="font-weight: bold; color: black;">Con dirección en: </strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción al servicio "WINTV L1 MAX PREMIUM", el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN.</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 35.90</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
+      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN una suscripción al servicio "WINTV L1 MAX PREMIUM", servicio disponible por ser cliente de WIN, para lo cual  solicitamos brinde los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong> <br> <strong style="font-weight: bold; color: black;">Con dirección en: </strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción al servicio "WINTV L1 MAX PREMIUM", el cual le permitirá acceder a diverso contenido audiovisual a través del aplicativo WIN TV, de acuerdo con las características del plan adquirido, siempre que el cliente mantenga activo su servicio de internet fijo contratado con WIN.</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 69.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones de uso del servicio, así como dispositivos compatibles, ingresa a https://win.pe/wintv<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
     dgo_basico: {
       label: "DGO BÁSICO",
-      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción para el aplicativo DGO en su paquete BÁSICO</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 69.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones ingresa a win.pe<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
+      description: `<br> Hoy ${currentDate.format("DD")} de ${currentDate.format("MMMM")} del ${currentDate.format("YYYY")}, en la ciudad de LIMA, usted contrata con WIN, para ello me brinda los siguientes datos:<br><br> <strong style="font-weight: bold; color: black;">Su nombre completo es</strong> <br> <strong style="font-weight: bold; color: black;">Su número de Documento de Identidad / CE / RUC (10…)</strong><br> <br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a: <br> <br><strong class="bold-keyword">Una suscripción para el aplicativo DGO en su paquete BÁSICO</strong><br> <br> El precio mensual de la suscripción es de <strong class="bold-keyword">S/ 59.00</strong> incluido IGV.<br> <br> Para mayor información de términos y condiciones ingresa a win.pe<br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
     dgo_full: {
       label: "DGO FULL",
@@ -93,27 +85,83 @@ const svaConstants = {
 /***************************************
  * CONFIGURACIÓN DE VALORES (PRICING)
  ***************************************/
+// Vigencia de promos Black Friday (hora Perú). Después de esta fecha los planes/combos se ocultan solos.
+const BF_VIGENCIA = "2026-12-31T23:59:59-05:00";
+
+// Precio fijo de la TV dentro de un plan HB (internet + TV). El internet absorbe la diferencia con el total.
+const HB_TV_PRECIO = {
+  wintv_premium: 0.9,
+  wintv_l1_max_premium: 10.9,
+  dgo_basico: 20.9,   // DGO Hogar
+  dgo_full: 40.9
+};
+
+// Combos HB (internet + TV). Se cargan con los TOTALES de la lista oficial:
+//   total = precio normal del combo, promo = precio 50% de los 2 primeros meses (null = sin promo)
+//   Internet normal = total - TV | Internet promo = promo - TV   (ej: 850 + L1MAX Premium: 129.90 - 10.90 = 119 / 64.95 - 10.90 = 54.05)
+//   tv = precio fijo de TV si es distinto al de HB_TV_PRECIO | vigencia = fecha límite (opcional)
+const hbGamer = [
+  { speed: 1000.2, tv: "dgo_full",             total: 189.9, promo: 94.95 },
+  { speed: 1000.2, tv: "dgo_basico",           total: 169.9, promo: 84.95 },
+  { speed: 600,    tv: "dgo_basico",           total: 149.9, promo: 74.95 },
+  { speed: 1000.2, tv: "wintv_l1_max_premium", total: 159.9, promo: 79.95 },
+  { speed: 600,    tv: "wintv_l1_max_premium", total: 139.9, promo: 69.95 }
+];
+
 const config = {
   pricing: {
     lima: {
-      500: { vb: 500, vm: 350, pb: 99, tipo: "normal" },
-      600: { vb: 600, vm: 420, pb: 129, tipo: "gamer_descuento50", pb_promo: 64.50 },
-      750: { vb: 750, vm: 525, pb: 109, tipo: "normal" },
-      850: { vb: 850, vm: 595, pb: 119, tipo: "descuento50", pb_promo: 59.50 },
-      850.1: { vb: 850, vm: 595, pb: 119, tipo: "promo_condominio" },
-      1000: { vb: 1000, vm: 700, pb: 139, tipo: "descuento50", pb_promo: 69.50 },
-      1000.1: { vb: 1000, vm: 700, pb: 139, tipo: "promo_condominio" },
-      1000.2: { vb: 1000, vm: 700, pb: 159, tipo: "gamer_descuento50", pb_promo: 79.50 },
-      1500: { vb: 1500, vm: 1050, pb: 179, tipo: "descuento50", pb_promo: 89.50 },
-      2000: { vb: 2000, vm: 1400, pb: 219, tipo: "descuento50", pb_promo: 109.50 },
-      2500: { vb: 2500, vm: 1750, pb: 259, tipo: "descuento50", pb_promo: 129.50 }
+      500:   { vb: 500,  vm: 350,  pb: 99,  tipo: "normal" },
+      600:   { vb: 600,  vm: 420,  pb: 129, tipo: "promo_fija", pb_promo: 89,   meses: 2, vigencia: BF_VIGENCIA },
+      750:   { vb: 750,  vm: 525,  pb: 109, tipo: "descuento50", pb_promo: 54.50, meses: 1 },
+      850:   { vb: 850,  vm: 595,  pb: 119, tipo: "descuento50", pb_promo: 59.50, meses: 1 },
+      850.1: { vb: 850,  vm: 595,  pb: 119, tipo: "promo_condominio" },
+      1000:  { vb: 1000, vm: 700,  pb: 139, tipo: "descuento50", pb_promo: 69.50, meses: 1 },
+      1000.1:{ vb: 1000, vm: 700,  pb: 139, tipo: "promo_condominio" },
+      1000.2:{ vb: 1000, vm: 700,  pb: 159, tipo: "promo_fija", pb_promo: 99,   meses: 2, vigencia: BF_VIGENCIA },
+      1500:  { vb: 1500, vm: 1050, pb: 169, tipo: "promo_fija", pb_promo: 139,  meses: 2 },
+      2000:  { vb: 2000, vm: 1400, pb: 189, tipo: "promo_fija", pb_promo: 89.9, meses: 2, vigencia: BF_VIGENCIA },
+      2500:  { vb: 2500, vm: 1750, pb: 199, tipo: "promo_fija", pb_promo: 89.9, meses: 2, vigencia: BF_VIGENCIA }
     },
     provincia: {
-      550: { vb: 550, vm: 385, pb: 89, tipo: "descuento50", pb_promo: 44.50 },
-      750: { vb: 750, vm: 525, pb: 99, tipo: "descuento50", pb_promo: 49.50 },
-      1000: { vb: 1000, vm: 700, pb: 129, tipo: "descuento50", pb_promo: 64.50 },
-      1000.1: { vb: 1000, vm: 700, pb: 129, tipo: "promo_condominio" }
+      450:   { vb: 450,  vm: 315,  pb: 79,  tipo: "normal" },
+      550:   { vb: 550,  vm: 385,  pb: 89,  tipo: "normal" },
+      600:   { vb: 600,  vm: 420,  pb: 129, tipo: "promo_fija", pb_promo: 89,   meses: 2, vigencia: BF_VIGENCIA },
+      750:   { vb: 750,  vm: 525,  pb: 99,  tipo: "descuento50", pb_promo: 49.50, meses: 1 },
+      1000:  { vb: 1000, vm: 700,  pb: 129, tipo: "descuento50", pb_promo: 64.50, meses: 1 },
+      1000.1:{ vb: 1000, vm: 700,  pb: 129, tipo: "promo_condominio" },
+      1000.2:{ vb: 1000, vm: 700,  pb: 159, tipo: "promo_fija", pb_promo: 99,   meses: 2, vigencia: BF_VIGENCIA }
     }
+  },
+  hb: {
+    lima: [
+      // HB WTV (WINTV Premium a S/ 0.90) - sin promo
+      { speed: 500,  tv: "wintv_premium", total: 99.9,  promo: null },
+      { speed: 750,  tv: "wintv_premium", total: 109.9, promo: null },
+      { speed: 850,  tv: "wintv_premium", total: 119.9, promo: null },
+      { speed: 1000, tv: "wintv_premium", total: 139.9, promo: null },
+      // HB L1MAX Premium
+      { speed: 750,  tv: "wintv_l1_max_premium", total: 119.9, promo: 59.95 },
+      { speed: 850,  tv: "wintv_l1_max_premium", total: 129.9, promo: 64.95 },
+      { speed: 1000, tv: "wintv_l1_max_premium", total: 149.9, promo: 74.95 },
+      // HB DGO
+      { speed: 850,  tv: "dgo_basico", total: 139.9, promo: 69.95 },
+      { speed: 1000, tv: "dgo_basico", total: 159.9, promo: 79.95 },
+      { speed: 1000, tv: "dgo_full",   total: 179.9, promo: 89.95 },
+      // HB XGSPON Black Friday (DGO a S/ 0.90)
+      { speed: 2000, tv: "dgo_basico", total: 189.9, promo: 89.9, tvPrecio: 0.9, vigencia: BF_VIGENCIA },
+      { speed: 2500, tv: "dgo_full",   total: 199.9, promo: 89.9, tvPrecio: 0.9, vigencia: BF_VIGENCIA },
+      ...hbGamer
+    ],
+    provincia: [
+      { speed: 550,  tv: "wintv_premium", total: 89.9,  promo: 44.95 },
+      { speed: 750,  tv: "wintv_premium", total: 99.9,  promo: 49.95 },
+      { speed: 750,  tv: "wintv_l1_max_premium", total: 119.9, promo: 59.95 },
+      { speed: 1000, tv: "wintv_l1_max_premium", total: 129.9, promo: 64.95 },
+      { speed: 1000, tv: "dgo_basico", total: 129.9, promo: 64.95 },
+      { speed: 1000, tv: "dgo_full",   total: 159.9, promo: 79.95 },
+      ...hbGamer
+    ]
   }
 };
 
@@ -2012,6 +2060,6 @@ const svaMutualExclusionRules = {
     ["winbox_1_15", "winbox_2_30"]
   ],
   tv: [
-    ["wintv_plus_promo", "wintv_premium", "wintv_l1_max", "wintv_l1_max_premium", "dgo_basico", "dgo_full"]
+    ["wintv_premium", "wintv_l1_max_premium", "dgo_basico", "dgo_full"]
   ]
 };
