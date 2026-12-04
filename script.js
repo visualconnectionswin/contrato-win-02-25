@@ -48,10 +48,17 @@ function getHbPlan(location, speed, tvKey, documentType) {
     pb: redondear(e.total - tv),
     pb_promo: e.promo != null ? redondear(e.promo - tv) : null,
     tv: tv,
-    meses: 2,
+    meses: e.meses || 2,
+    boost: e.boost || null,
     total: e.total,
     totalPromo: e.promo
   };
+}
+
+function textoPorMeses(meses) {
+  const n = String(meses).padStart(2, "0");
+  return (meses === 1 ? "el primer" : "los primeros") +
+    ` <strong class="bold-keyword"><span style="font-size:1.2em;">${n} ${meses === 1 ? "mes" : "meses"}</span></strong>`;
 }
 
 function textoMesesContrato(meses) {
@@ -358,12 +365,12 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
   
   if (selectedSvaOptions.mesh && selectedSvaOptions.mesh.length > 0) {
     selectedSvaOptions.mesh.forEach(meshKey => {
-      if (meshKey === "mesh_1_15") {
+      if (meshKey === "mesh_1") {
         cantidadMesh += 1;
-        precioEquipos += 15;
-      } else if (meshKey === "mesh_2_20") {
+        precioEquipos += 9.9;
+      } else if (meshKey === "mesh_2") {
         cantidadMesh += 2;
-        precioEquipos += 20;
+        precioEquipos += 19.8;
       } else if (meshKey === "mesh_gratis") {
         cantidadMesh += 1;
       }
@@ -376,12 +383,12 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
   
   if (selectedSvaOptions.winbox && selectedSvaOptions.winbox.length > 0) {
     selectedSvaOptions.winbox.forEach(winboxKey => {
-      if (winboxKey === "winbox_1_15") {
+      if (winboxKey === "winbox_1") {
         cantidadWinbox += 1;
-        precioEquipos += 15;
-      } else if (winboxKey === "winbox_2_30") {
+        precioEquipos += 20;
+      } else if (winboxKey === "winbox_2") {
         cantidadWinbox += 2;
-        precioEquipos += 30;
+        precioEquipos += 40;
       }
     });
   }
@@ -413,6 +420,10 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
     speechText += `Es un plan Gamer de <strong class="bold-keyword">${planName} Mbps</strong>`;
   } else {
     speechText += `Es un plan de <strong class="bold-keyword">${planName} Mbps</strong>`;
+  }
+  
+  if (hb && hb.boost) {
+    speechText += `, con aumento de velocidad a <strong class="bold-keyword">${hb.boost.mbps} Mbps</strong> durante los primeros <strong class="bold-keyword">${hb.boost.meses} meses</strong>`;
   }
   
   if (servicios.length > 0) {
@@ -498,6 +509,9 @@ function updateContract() {
   }
   
   const hbResumen = getHbPlan(state.location, state.fiberSpeed, state.sva.tv[0], state.documentType);
+  if (hbResumen && hbResumen.boost) {
+    summaryText += `<br><span style="font-size:0.85em;">Sube a ${hbResumen.boost.mbps} Mbps x ${hbResumen.boost.meses} meses</span>`;
+  }
   if (hbResumen) {
     summaryText += hbResumen.totalPromo != null
       ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x 2 meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`
@@ -540,7 +554,14 @@ function updateContract() {
     : getFiberPromo(plan, state.documentType);
   
   let pricingText = `El precio mensual es de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${pbContrato}</span></strong> incluye I.G.V.`;
-  if (promoContrato) {
+  if (hbContrato && hbContrato.boost) {
+    const b = hbContrato.boost;
+    pricingText += `<br><br>Por promoción, los <strong class="bold-keyword"><span style="font-size:1.2em;">${String(b.meses).padStart(2, "0")}</span></strong> primeros meses incrementamos tu velocidad a <strong class="bold-keyword"><span style="font-size:1.2em;">${b.mbps} Mbps</span></strong> de carga y descarga, con un mínimo garantizado de <strong class="bold-keyword"><span style="font-size:1.2em;">${b.minimo} Mbps</span></strong> de carga y descarga`;
+    if (promoContrato) {
+      pricingText += ` y pagarás un precio promocional de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${promoContrato.precio}</span></strong> (incluye I.G.V.) por ${textoPorMeses(promoContrato.meses)}`;
+    }
+    pricingText += `; vencidos estos plazos, se aplicarán las condiciones regulares de tu plan contratado.`;
+  } else if (promoContrato) {
     pricingText += `<br><br>Por promoción, ${textoMesesContrato(promoContrato.meses)}, pagarás a un precio promocional de <strong class="bold-keyword"><span style="font-size:1.2em;">S/ ${promoContrato.precio}</span></strong> (incluye I.G.V.); vencidos estos plazos, se aplicarán las condiciones regulares de tu plan contratado.`;
   }
   
@@ -559,7 +580,7 @@ function updateContract() {
   
   let reconnectionSection = `
     <div class="contract-section">
-      <p>La tarifa de reconexión es de <strong class="bold-keyword">S/ 6.01</strong>, incluye I.G.V.</p>
+      <p>La tarifa de reconexión es de <strong class="bold-keyword">S/ 4.58</strong>, incluye I.G.V.</p>
   `;
   
   if (state.sva.fono.length > 0) {
@@ -638,7 +659,7 @@ function updateContract() {
       
       <div class="contract-section">
         <p>
-          La fecha de facturación es el <strong class="bold-keyword">14</strong> de cada mes, y la fecha de vencimiento es el <strong class="bold-keyword">28</strong> del mismo mes.
+          La fecha de facturación es el <strong class="bold-keyword">11</strong> de cada mes, y la fecha de vencimiento es el <strong class="bold-keyword">28</strong> del mismo mes.
         </p>
         <br>
         <p>
