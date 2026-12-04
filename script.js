@@ -63,7 +63,8 @@ function textoPorMeses(meses) {
 
 function textoMesesContrato(meses) {
   const n = String(meses).padStart(2, "0");
-  return (meses === 1 ? "el primer" : "los dos primeros") +
+  const ordinal = { 1: "el primer", 2: "los dos primeros", 3: "los tres primeros" }[meses] || `los ${meses} primeros`;
+  return ordinal +
     ` <strong class="bold-keyword"><span style="font-size:1.2em;">${n} ${meses === 1 ? "mes" : "meses"}</span></strong>`;
 }
 
@@ -514,7 +515,7 @@ function updateContract() {
   }
   if (hbResumen) {
     summaryText += hbResumen.totalPromo != null
-      ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x 2 meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`
+      ? `<br><span style="font-size:0.85em;">Combo HB: S/ ${hbResumen.totalPromo.toFixed(2)} x ${hbResumen.meses} meses (internet S/ ${hbResumen.pb_promo.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)}), luego S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`
       : `<br><span style="font-size:0.85em;">Combo HB sin promo: S/ ${hbResumen.total.toFixed(2)} (internet S/ ${hbResumen.pb.toFixed(2)} + TV S/ ${hbResumen.tv.toFixed(2)})</span>`;
   } else if (state.documentType !== "ruc" && state.sva.tv.length > 0) {
     summaryText += `<br><span style="font-size:0.85em; color:#b45309;">⚠ Esta combinación no está en la lista de planes HB: la TV va a precio de lista.</span>`;
