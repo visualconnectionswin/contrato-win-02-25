@@ -374,6 +374,8 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
         precioEquipos += 19.8;
       } else if (meshKey === "mesh_gratis") {
         cantidadMesh += 1;
+      } else if (meshKey === "mesh_gratis_2") {
+        cantidadMesh += 2;
       }
     });
   }

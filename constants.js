@@ -58,8 +58,12 @@ const svaConstants = {
   },
   mesh: {
     mesh_gratis: {
-      label: "MESH (comodato)",
+      label: "1 MESH (comodato)",
       description: `<br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a:<br> <br><strong class="bold-keyword">UN (01) equipo no terminal Mesh en comodato.</strong><br> <br> La instalación alámbrica tiene un costo adicional de <strong class="bold-keyword">S/ 55.00</strong> incluido IGV por equipo. ¿Deseas la instalación alámbrica? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong><br> <br> La entrega se realizará en el domicilio del servicio de internet, el titular deberá exhibir el DNI/CE en físico, para validar su identidad, y suscribir el Acta de Entrega. Para mayor información de términos y condiciones ingresa a win.pe <br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
+    },
+    mesh_gratis_2: {
+      label: "2 MESH (comodato)",
+      description: `<br> De manera adicional e independiente al servicio de internet fijo, mientras mantengas vigente el servicio, accedes a:<br> <br><strong class="bold-keyword">DOS (02) equipos no terminal Mesh en comodato.</strong><br> <br> La instalación alámbrica tiene un costo adicional de <strong class="bold-keyword">S/ 55.00</strong> incluido IGV por equipo. ¿Deseas la instalación alámbrica? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong><br> <br> La entrega se realizará en el domicilio del servicio de internet, el titular deberá exhibir el DNI/CE en físico, para validar su identidad, y suscribir el Acta de Entrega. Para mayor información de términos y condiciones ingresa a win.pe <br> <br> ¿Aceptas los términos del presente acuerdo? <strong class="bold-keyword">(CLIENTE RESPONDE)</strong>.<br> <br> ${salto_linea}`
     },
     mesh_1: {
       label: "1 MESH S/9.90",
@@ -2058,7 +2062,8 @@ const svaMutualExclusionRules = {
     ["fono_10", "fono_1_promo"]
   ],
   mesh: [
-    ["mesh_1", "mesh_2"]
+    ["mesh_1", "mesh_2"],
+    ["mesh_gratis", "mesh_gratis_2"]
   ],
   winbox: [
     ["winbox_1", "winbox_2"]
