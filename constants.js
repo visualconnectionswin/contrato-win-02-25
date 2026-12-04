@@ -176,7 +176,7 @@ const config = {
       ...hbGamer
     ],
     provincia: [
-      { speed: 550,  tv: "wintv_premium", total: 89.9,  promo: 49.95, boost: BOOST_PROV },
+      { speed: 550,  tv: "wintv_premium", total: 89.9,  promo: 44.95, boost: BOOST_PROV },
       { speed: 750,  tv: "wintv_premium", total: 99.9,  promo: 49.95, boost: BOOST_PROV },
       { speed: 750,  tv: "wintv_l1_max_premium", total: 119.9, promo: 59.95, boost: BOOST_PROV },
       { speed: 1000, tv: "wintv_l1_max_premium", total: 129.9, promo: 64.95 },
