@@ -282,6 +282,11 @@ body {
   background: #e5e7eb;
 }
 
+.chip-sva.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .chip-sva.active {
   background: #dbeafe;
   border-color: #0066ff;

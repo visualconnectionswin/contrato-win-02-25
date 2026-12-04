@@ -10,7 +10,8 @@ let state = {
     fono: [],
     tv: [],
     mesh: [],
-    winbox: []
+    winbox: [],
+    extra: []
   }
 };
 
@@ -196,12 +197,38 @@ function renderFiberPlans() {
   });
 }
 
+// Paramount+ y Universal+ solo con DGO; KIT WIFI PRO solo en Lima.
+function extraDisponible(key) {
+  if (key === "paramount_plus" || key === "universal_plus") {
+    return state.sva.tv.some(k => k === "dgo_hogar" || k === "dgo_full");
+  }
+  if (key === "kit_wifi_pro") {
+    return state.location === "lima";
+  }
+  return true;
+}
+
+function extraMotivo(key) {
+  if (key === "kit_wifi_pro") return "Solo disponible en Lima";
+  return "Solo disponible si contrata DGO";
+}
+
+function limpiarExtrasNoDisponibles() {
+  state.sva.extra = state.sva.extra.filter(extraDisponible);
+}
+
 function updateSvaChips() {
+  limpiarExtrasNoDisponibles();
   document.querySelectorAll('.chip-sva').forEach(chip => {
     const service = chip.getAttribute('data-service');
     const key = chip.getAttribute('data-key');
     
-    if (service === 'tv' && key) {
+    if (service === 'extra' && key) {
+      const disponible = extraDisponible(key);
+      chip.classList.toggle('active', state.sva.extra.includes(key));
+      chip.classList.toggle('disabled', !disponible);
+      chip.title = disponible ? "" : extraMotivo(key);
+    } else if (service === 'tv' && key) {
       chip.classList.toggle('active', state.sva.tv.includes(key));
     } else if (service === 'fono') {
       chip.classList.toggle('active', state.sva.fono.length > 0);
@@ -250,15 +277,31 @@ function openSvaModal(service) {
   modal.setAttribute('data-service', service);
   
   modalBody.querySelectorAll('.option-item').forEach(item => {
-    item.addEventListener('click', function() {
+    item.addEventListener('click', function(e) {
       const input = this.querySelector('input');
-      input.checked = !input.checked;
+      const itemKey = this.getAttribute('data-key');
+      // Si el clic fue directo sobre el input, el navegador ya lo marcó/desmarcó: no invertir otra vez
+      if (e.target !== input) input.checked = !input.checked;
       
       if (isRadio) {
         modalBody.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
         if (input.checked) this.classList.add('selected');
       } else {
         this.classList.toggle('selected', input.checked);
+        if (input.checked) {
+          // Opciones excluyentes (ej: 1 Mesh y 2 Mesh en comodato): al marcar una se desmarca la otra
+          (svaMutualExclusionRules[service] || []).forEach(group => {
+            if (!group.includes(itemKey)) return;
+            group.forEach(otherKey => {
+              if (otherKey === itemKey) return;
+              const other = modalBody.querySelector(`.option-item[data-key="${otherKey}"]`);
+              if (other) {
+                other.classList.remove('selected');
+                other.querySelector('input').checked = false;
+              }
+            });
+          });
+        }
       }
     });
   });
@@ -461,6 +504,17 @@ function generateSpeech(plan, fiberSpeed, documentType, selectedSvaOptions, inst
   
   speechText += `.<br><br>`;
   
+  const extrasElegidos = selectedSvaOptions.extra || [];
+  if (extrasElegidos.length > 0) {
+    const partes = extrasElegidos.map(k => {
+      if (k === "paramount_plus") return `<strong class="bold-keyword">Paramount+</strong> por <strong class="bold-keyword">S/ 22.00</strong> al mes`;
+      if (k === "universal_plus") return `<strong class="bold-keyword">Universal+</strong> por <strong class="bold-keyword">S/ 35.00</strong> al mes`;
+      if (k === "kit_wifi_pro") return `el <strong class="bold-keyword">KIT WIFI PRO</strong> (Mesh Wi-Fi 6) con un pago adelantado de <strong class="bold-keyword">S/ 169.00</strong>`;
+      return "";
+    }).filter(Boolean);
+    speechText += `Adicionalmente, contratas ${partes.join(", ")}, que se facturan aparte del precio de tu plan.<br><br>`;
+  }
+  
   if (servicioTv) {
     if (servicioTv.includes("WINTV")) {
       speechText += `También, comentarte que el servicio de televisión digital que brinda WIN incluye únicamente acceso a <strong class="bold-keyword">WINTV</strong>.<br>`;
@@ -635,6 +689,16 @@ function updateContract() {
     svaOrderedSections += `</div></div>`;
   }
   
+  const extraSVA = state.sva.extra;
+  if (extraSVA.length > 0) {
+    svaOrderedSections += `<div class="contract-section"><div class="mt-3 border-t pt-3">`;
+    extraSVA.forEach((sva) => {
+      const { label, description } = getSVALabelAndDescription(sva, state.documentType);
+      svaOrderedSections += `<h3 class="text-lg font-bold mt-2">${label}</h3><p class="mt-1">${description}</p>`;
+    });
+    svaOrderedSections += `</div></div>`;
+  }
+  
   let contractHTML = `
     <div class="fade-in">
       <div class="contract-section speech-section">
@@ -708,7 +772,7 @@ document.addEventListener("DOMContentLoaded", function() {
       this.classList.add('active');
       state.location = this.getAttribute('data-location');
       state.fiberSpeed = null;
-      state.sva = { fono: [], tv: [], mesh: [], winbox: [] };
+      state.sva = { fono: [], tv: [], mesh: [], winbox: [], extra: [] };
       renderFiberPlans();
       updateSvaChips();
       updateContract();
@@ -730,7 +794,7 @@ document.addEventListener("DOMContentLoaded", function() {
       }
       
       state.fiberSpeed = null;
-      state.sva = { fono: [], tv: [], mesh: [], winbox: [] };
+      state.sva = { fono: [], tv: [], mesh: [], winbox: [], extra: [] };
       renderFiberPlans();
       updateSvaChips();
       updateContract();
@@ -761,6 +825,15 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         updateSvaChips();
         updateContract();
+      } else if (service === 'extra' && key) {
+        if (!extraDisponible(key)) return;
+        if (state.sva.extra.includes(key)) {
+          state.sva.extra = state.sva.extra.filter(k => k !== key);
+        } else {
+          state.sva.extra.push(key);
+        }
+        updateSvaChips();
+        updateContract();
       } else if (service === 'fono' || service === 'mesh' || service === 'winbox') {
         openSvaModal(service);
       }
@@ -780,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (!config.pricing[state.location][fiber]) return; // ese plan no existe en esta ubicación
       
       state.fiberSpeed = fiber;
-      state.sva = { fono: [], tv: [], mesh: [], winbox: [] };
+      state.sva = { fono: [], tv: [], mesh: [], winbox: [], extra: [] };
       
       svaData.forEach(optionKey => {
         for (const category in svaConstants) {
